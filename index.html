@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saravanan Oppilamani — ML Systems Engineer</title>
+<meta name="description" content="Lead Machine Learning Engineer specializing in distributed training, LLM fine-tuning, and production inference systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0E14;
+    --surface:#11161F;
+    --surface-2:#161C27;
+    --line:#222A38;
+    --text:#E7ECF3;
+    --muted:#8B96A9;
+    --faint:#5A6678;
+    --accent:#F0B429;       /* signature amber readout */
+    --accent-soft:rgba(240,180,41,.12);
+    --data:#5EE6D3;         /* cool data channel */
+    --radius:14px;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* dotted grid backdrop */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.035) 1px, transparent 0);
+    background-size:30px 30px;
+    mask-image:linear-gradient(to bottom, black, transparent 90%);
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  a{color:inherit;text-decoration:none}
+
+  .mono{font-family:'JetBrains Mono',monospace}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);display:inline-flex;align-items:center;gap:.6ch;
+    margin-bottom:1.4rem;
+  }
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--accent);opacity:.6}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(11,14,20,.7);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.95rem;letter-spacing:.02em}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px;font-size:.85rem}
+  .nav-links a{color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-toggle{display:none}
+
+  /* ---------- HERO ---------- */
+  header{padding:96px 0 64px;position:relative}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted);
+    border:1px solid var(--line);border-radius:100px;padding:5px 13px;margin-bottom:28px;
+    background:var(--surface);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--data);box-shadow:0 0 10px var(--data);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.02;letter-spacing:-.02em;
+    margin-bottom:22px;
+  }
+  h1 .grad{
+    background:linear-gradient(120deg,var(--text) 30%,var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .lede{font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--muted);max-width:60ch;margin-bottom:38px}
+  .lede b{color:var(--text);font-weight:600}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:500;
+    padding:13px 22px;border-radius:10px;border:1px solid var(--line);
+    display:inline-flex;align-items:center;gap:9px;transition:all .2s;cursor:pointer;
+  }
+  .btn-primary{background:var(--accent);color:#1a1304;border-color:var(--accent);font-weight:700}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--accent-soft)}
+  .btn-ghost{color:var(--text);background:var(--surface)}
+  .btn-ghost:hover{border-color:var(--muted)}
+
+  /* ---------- TELEMETRY STRIP (signature) ---------- */
+  .telemetry{
+    margin-top:64px;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--surface),var(--ink));
+    display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;
+  }
+  .telemetry .cell{padding:24px 22px;border-right:1px solid var(--line)}
+  .telemetry .cell:last-child{border-right:none}
+  .telemetry .val{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.85rem;color:var(--data);letter-spacing:-.01em}
+  .telemetry .lbl{font-family:'JetBrains Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin-top:6px}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:88px 0;position:relative}
+  .sec-head{margin-bottom:48px}
+  .sec-head h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.7rem,4vw,2.4rem);font-weight:600;letter-spacing:-.01em}
+
+  /* ---------- EXPERIENCE (timeline) ---------- */
+  .timeline{position:relative;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .job{position:relative;padding-bottom:42px}
+  .job:last-child{padding-bottom:0}
+  .job::before{
+    content:"";position:absolute;left:-30px;top:6px;width:13px;height:13px;border-radius:50%;
+    background:var(--ink);border:2px solid var(--line);transition:border-color .2s;
+  }
+  .job:hover::before{border-color:var(--accent)}
+  .job .when{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--accent);letter-spacing:.04em}
+  .job h3{font-family:'Space Grotesk',sans-serif;font-size:1.18rem;font-weight:600;margin:5px 0 2px}
+  .job .co{color:var(--muted);font-size:.95rem;margin-bottom:10px}
+  .job p{color:var(--muted);font-size:.93rem;max-width:64ch}
+
+  /* ---------- PROJECTS ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{
+    border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+    padding:28px;transition:transform .25s,border-color .25s;position:relative;overflow:hidden;
+  }
+  .card::after{content:"";position:absolute;inset:0;border-radius:var(--radius);box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .25s;pointer-events:none}
+  .card:hover{transform:translateY(-4px);border-color:transparent}
+  .card:hover::after{box-shadow:inset 0 0 0 1px var(--accent)}
+  .card .tag{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .card h3{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:600;margin:14px 0 10px}
+  .card p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+  .stack{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--ink)}
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill-block{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--surface)}
+  .skill-block h4{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .skill-block ul{list-style:none}
+  .skill-block li{color:var(--muted);font-size:.9rem;padding:4px 0;display:flex;gap:9px}
+  .skill-block li::before{content:"▸";color:var(--faint);font-size:.8rem}
+  .certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .cert{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--data);border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--surface)}
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(140deg,var(--surface-2),var(--ink));
+    padding:48px;text-align:center;
+  }
+  .contact-box h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:600;margin-bottom:12px}
+  .contact-box p{color:var(--muted);margin-bottom:28px}
+  .social{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;margin-top:40px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--faint)}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:760px){
+    .nav-links{display:none}
+    .telemetry{grid-template-columns:repeat(2,1fr)}
+    .telemetry .cell:nth-child(2){border-right:none}
+    .telemetry .cell:nth-child(1),.telemetry .cell:nth-child(2){border-bottom:1px solid var(--line)}
+    .grid{grid-template-columns:1fr}
+    .skill-grid{grid-template-columns:1fr}
+    .contact-box{padding:32px 22px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand">saravanan<span>.dev</span></a>
+    <div class="nav-links">
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <div class="status"><span class="dot"></span> Open to ML Engineer roles · Bay Area</div>
+    <h1>Saravanan Oppilamani<br><span class="grad">ML Systems Engineer</span></h1>
+    <p class="lede">I build the infrastructure behind large models — <b>distributed training</b>, <b>LLM fine-tuning</b>, and <b>production inference</b> that holds up under real load. 10+ years turning research into systems that ship.</p>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary">View projects →</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+
+    <!-- ⚠️ EDIT THESE METRICS to match what you're comfortable showing publicly -->
+    <div class="telemetry reveal">
+      <div class="cell"><div class="val">10+</div><div class="lbl">Years in ML</div></div>
+      <div class="cell"><div class="val">228<span style="font-size:1rem;color:var(--muted)"> req/min</span></div><div class="lbl">Inference throughput</div></div>
+      <div class="cell"><div class="val">16×<span style="font-size:1rem;color:var(--muted)"> A100</span></div><div class="lbl">Largest training run</div></div>
+      <div class="cell"><div class="val">4<span style="font-size:1rem;color:var(--muted)"> certs</span></div><div class="lbl">AWS · TensorFlow</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">01 / experience</span>
+      <h2>Where I've worked</h2>
+    </div>
+    <div class="timeline">
+      <div class="job reveal">
+        <div class="when">JAN 2024 — APR 2026</div>
+        <h3>Lead Machine Learning Engineer</h3>
+        <div class="co">Redgate Software · UK</div>
+        <p>Led R&D on LLM systems — fine-tuning and serving models for security reasoning and natural-language data access. Owned the training infrastructure and inference deployment end to end.</p>
+      </div>
+      <div class="job reveal">
+        <div class="when">MAY 2021 — DEC 2023</div>
+        <h3>Lead Machine Learning Engineer</h3>
+        <div class="co">Cognizant · UK</div>
+        <p>Built and shipped production ML pipelines, mentored engineers, and drove model deployment and optimization across client engagements.</p>
+      </div>
+      <div class="job reveal">
+        <div class="when">JUL 2019 — MAY 2021</div>
+        <h3>Senior Machine Learning Engineer</h3>
+        <div class="co">Accenture · UK</div>
+        <p>Delivered ML solutions across perception and data modeling, with a focus on robust, deployable systems.</p>
+      </div>
+      <div class="job reveal">
+        <div class="when">DEC 2015 — JUN 2019</div>
+        <h3>Machine Learning Engineer</h3>
+        <div class="co">Cognizant</div>
+        <p>Started my ML career building models and data pipelines, growing from foundational work into production systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">02 / projects</span>
+      <h2>Selected work</h2>
+    </div>
+    <div class="grid">
+      <div class="card reveal">
+        <span class="tag">LLM · Security</span>
+        <h3>Exploitability Scoring &amp; Reasoning</h3>
+        <p>An LLM-based system that scores and reasons about software exploitability. Fine-tuned a 4B model with PEFT/LoRA under FSDP on 8×A100, deployed with vLLM + Ray Serve for high-throughput serving.</p>
+        <div class="stack">
+          <span class="chip">Qwen</span><span class="chip">PEFT/LoRA</span><span class="chip">FSDP</span><span class="chip">vLLM</span><span class="chip">Ray Serve</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <span class="tag">LLM · Data Access</span>
+        <h3>Text-to-SQL System</h3>
+        <p>Two-stage fine-tuned model translating natural language to SQL. Trained with GaLore + LoRA under FSDP on 16×A100, lifting table-identification accuracy substantially through targeted evaluation.</p>
+        <div class="stack">
+          <span class="chip">GaLore</span><span class="chip">LoRA</span><span class="chip">FSDP</span><span class="chip">Text-to-SQL</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Perception</span>
+        <h3>Semantic Segmentation</h3>
+        <p>Scene-understanding models for safety-critical perception, trained and evaluated on standard benchmarks with careful attention to the right accuracy metrics.</p>
+        <div class="stack">
+          <span class="chip">PyTorch</span><span class="chip">ADE20K</span><span class="chip">Segmentation</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Infrastructure</span>
+        <h3>Distributed Training Stack</h3>
+        <p>Reusable multi-node training setup — torchrun + SLURM scripts, FSDP/DDP configurations, and inference-serving tooling tuned for GPU utilization and cost.</p>
+        <div class="stack">
+          <span class="chip">SLURM</span><span class="chip">torchrun</span><span class="chip">DDP</span><span class="chip">AWS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">03 / skills</span>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-block reveal">
+        <h4>Training</h4>
+        <ul>
+          <li>FSDP / DDP</li>
+          <li>PEFT, LoRA, GaLore</li>
+          <li>Multi-node (SLURM, torchrun)</li>
+          <li>Mixed precision, gradient debugging</li>
+        </ul>
+      </div>
+      <div class="skill-block reveal">
+        <h4>Serving</h4>
+        <ul>
+          <li>vLLM · Ray Serve</li>
+          <li>Triton Inference Server</li>
+          <li>Throughput &amp; latency tuning</li>
+          <li>KV cache, continuous batching</li>
+        </ul>
+      </div>
+      <div class="skill-block reveal">
+        <h4>Platform</h4>
+        <ul>
+          <li>Python · SQL</li>
+          <li>PyTorch · TensorFlow</li>
+          <li>AWS (SageMaker, Trainium)</li>
+          <li>Docker</li>
+        </ul>
+      </div>
+    </div>
+    <div class="certs reveal">
+      <span class="cert">AWS ML Specialty</span>
+      <span class="cert">AWS Cloud Practitioner</span>
+      <span class="cert">AWS Partner Technical</span>
+      <span class="cert">TensorFlow Developer</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <span class="eyebrow" style="justify-content:center">04 / contact</span>
+      <h2>Let's build something</h2>
+      <p>Open to ML Engineer roles and interesting problems. Reach out anytime.</p>
+      <div class="social">
+        <!-- ⚠️ REPLACE the links below with your real handles/email -->
+        <a href="mailto:you@example.com" class="btn btn-primary">Email me</a>
+        <a href="https://github.com/your-username" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/your-username" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Saravanan Oppilamani</span>
+    <span>Built &amp; hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
